@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Free App Store screenshot checker for iPhone, iPad and iPhone Duo. Check dimensions, PNG transparency, and missing screenshot sets before you upload.">
+  <title>App Store Screenshot Preflight · Arora Builds</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="checker.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <div>
+        <p class="byline">Arora Builds</p>
+        <h1>App Store Screenshot Preflight</h1>
+        <p class="intro">Check your finished iPhone and iPad screenshots before you upload them to App Store Connect.</p>
+      </div>
+      <div class="measure" aria-label="iPhone Duo portrait screenshot sizes">
+        <span class="measure-title">iPhone Duo · portrait</span>
+        <div class="measure-pair">
+          <span>Outer display <strong>1398 × 2034</strong></span>
+          <span>Inner display <strong>2007 × 2853</strong></span>
+        </div>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside>
+        <fieldset>
+          <legend>Target device slots</legend>
+          <p>Choose the sets you intend to upload. Other supported sizes still get checked.</p>
+          <div id="targets"></div>
+        </fieldset>
+        <a class="spec-link" href="https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/">Apple’s screenshot specifications ↗</a>
+      </aside>
+
+      <section class="review" aria-label="Screenshot review">
+        <div class="drop-zone" id="drop-zone">
+          <h2>Release screenshots</h2>
+          <p>Drop PNG or JPEG files for one locale. Files stay on this device.</p>
+          <div class="actions">
+            <button id="choose-files" type="button" class="primary">Choose files</button>
+            <button id="choose-folder" type="button">Choose folder</button>
+            <button id="sample" type="button">Try sample files</button>
+          </div>
+          <input id="files" type="file" multiple accept=".png,.jpeg,.jpg" hidden>
+          <input id="folder" type="file" webkitdirectory multiple hidden>
+        </div>
+        <div class="comparison">
+          <button id="choose-previous" type="button">Compare with previous files</button>
+          <span id="previous-label"></span>
+          <button id="clear-previous" type="button" hidden>Clear comparison</button>
+          <input id="previous" type="file" multiple accept=".png,.jpeg,.jpg" hidden>
+        </div>
+        <p id="status" role="status" aria-live="polite"></p>
+        <section id="report" aria-labelledby="report-title" hidden>
+          <header class="report-header">
+            <div>
+              <h2 id="report-title">Check results</h2>
+              <p id="summary"></p>
+            </div>
+            <button id="fixed-sample" type="button" hidden>Try corrected sample</button>
+          </header>
+          <ul id="set-issues" class="set-issues" hidden></ul>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="File results">
+            <table>
+              <thead><tr><th scope="col">File</th><th scope="col">Dimensions</th><th scope="col">Device slot</th><th scope="col">Result</th></tr></thead>
+              <tbody id="file-results"></tbody>
+            </table>
+          </div>
+          <p class="scope-note">These checks cover the files you provide. App Store Connect handles final submission and review.</p>
+        </section>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
